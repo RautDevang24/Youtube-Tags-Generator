@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YouTube SEO Tag Generator</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class'
+    }
+  </script>
+
+  <style>
+    .main-title {
+        background: linear-gradient(90deg, #6366f1, #ec4899, #06b6d4);
+    
+    /* Standard property */
+    background-clip: text;
+
+    /* Webkit support (Chrome, Safari) */
+    -webkit-background-clip: text;
+
+    /* Required to make text transparent */
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    }
+
+    .gradient-header {
+      background: linear-gradient(135deg, rgba(99,102,241,.15), rgba(236,72,153,.15));
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .glass-card {
+      background: rgba(255,255,255,0.6);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .dark .glass-card {
+      background: rgba(30,41,59,0.6);
+    }
+
+    .tag {
+      background: linear-gradient(135deg, rgba(99,102,241,.2), rgba(236,72,153,.2));
+      border: 1px solid rgba(255,255,255,0.2);
+      backdrop-filter: blur(6px);
+      transition: all .2s ease;
+    }
+
+    .tag:hover {
+      transform: scale(1.05);
+      background: linear-gradient(135deg, rgba(99,102,241,.3), rgba(236,72,153,.3));
+    }
+
+    .error {
+      background: rgba(239,68,68,0.15);
+      color: #ef4444;
+      border-left: 4px solid #ef4444;
+    }
+
+    .success {
+      background: rgba(16,185,129,0.15);
+      color: #10b981;
+      border-left: 4px solid #10b981;
+    }
+  </style>
+</head>
+
+<body class="bg-gradient-to-br from-slate-100 via-indigo-100 to-pink-100 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900 text-slate-900 dark:text-slate-100 min-h-screen transition-all duration-300">
+
+<div th:replace="~{fragments/navbar :: navbar}" th:with="activePage='seo'"></div>
+
+<div class="container mx-auto px-4 max-w-2xl mt-12 pb-12">
+
+  <!-- Title -->
+  <div class="text-center mb-10">
+    <h1 class="main-title text-4xl md:text-5xl font-extrabold mb-4">
+      YouTube SEO Tag Generator
+    </h1>
+
+    <div class="gradient-header rounded-xl p-5 mt-6">
+      <p class="text-slate-600 dark:text-slate-300 text-lg">
+        Enter a YouTube video title to extract powerful SEO tags from similar videos 🚀
+      </p>
+    </div>
+  </div>
+
+  <!-- Form -->
+  <div class="glass-card rounded-2xl shadow-2xl p-6 mb-8">
+    <form action="/youtube/search" method="post">
+      <div class="mb-6 text-start">
+        <label class="block text-sm font-medium mb-2">
+          YouTube Video Title
+        </label>
+
+        <input type="text" name="videoTitle"
+          class="w-full px-4 py-3 rounded-xl bg-white/70 dark:bg-slate-700/70 border border-slate-300 dark:border-slate-600 backdrop-blur-md focus:ring-2 focus:ring-pink-400 focus:border-pink-400 transition-all duration-200"
+          placeholder="Enter your video title..." required>
+      </div>
+
+      <button type="submit"
+        class="w-full bg-gradient-to-r from-indigo-500 via-pink-500 to-cyan-500 hover:opacity-90 text-white font-semibold py-3 px-6 rounded-xl shadow-xl transition-all duration-300 flex items-center justify-center gap-2 hover:scale-[1.02]">
+        <i class="bi bi-magic text-lg"></i>
+        Generate SEO Tags
+      </button>
+    </form>
+  </div>
+
+  <!-- Error -->
+  <div th:if="${error}" class="error rounded-lg p-4 mb-4" th:text="${error}"></div>
+
+  <!-- Primary Video -->
+  <div th:if="${primaryVideo != null}" class="glass-card rounded-2xl shadow-2xl p-6 mb-8">
+
+    <div class="flex justify-between items-center mb-4">
+      <div class="flex items-center gap-2 font-bold">
+        <i class="bi bi-star-fill text-pink-500"></i>
+        Primary Video Tags
+      </div>
+
+      <button type="button"
+        class="bg-indigo-500 hover:bg-indigo-600 text-white text-sm px-4 py-2 rounded-lg flex gap-2"
+        th:onclick="'copyTags(\\'' + ${primaryVideo.tagsAsString} + '\\')'">
+        <i class="bi bi-clipboard2-check"></i> Copy
+      </button>
+    </div>
+
+    <div class="mb-2" th:text="${primaryVideo.title}"></div>
+    <div class="mb-4 text-sm opacity-70" th:text="${primaryVideo.channelTitle}"></div>
+
+    <div>
+      <span th:each="tag : ${primaryVideo.tags}"
+        class="tag inline-flex items-center gap-2 rounded-full px-3 py-2 mr-2 mb-2 text-sm">
+        <i class="bi bi-hash"></i>
+        <span th:text="${tag}"></span>
+      </span>
+    </div>
+  </div>
+
+  <!-- Related Videos -->
+  <div th:if="${relatedVideos != null}" class="glass-card rounded-2xl shadow-2xl p-6 mb-8">
+
+    <div class="flex justify-between items-center mb-4">
+      <div class="flex items-center gap-2 font-bold">
+        <i class="bi bi-collection text-cyan-400"></i>
+        Related Videos Tags
+      </div>
+
+      <button type="button"
+        class="bg-pink-500 hover:bg-pink-600 text-white text-sm px-4 py-2 rounded-lg flex gap-2"
+        th:onclick="'copyTags(\\'' + ${allTagsAsString} + '\\')'">
+        <i class="bi bi-clipboard2"></i> Copy All
+      </button>
+    </div>
+
+    <div th:each="video : ${relatedVideos}" class="mb-6">
+      <div class="font-semibold mb-2">
+        <i class="bi bi-play-btn text-indigo-400"></i>
+        <span th:text="${video.title}"></span>
+      </div>
+
+      <div>
+        <span th:each="tag : ${video.tags}"
+          class="tag inline-flex items-center gap-2 rounded-full px-3 py-2 mr-2 mb-2 text-sm">
+          <i class="bi bi-tag"></i>
+          <span th:text="${tag}"></span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Success -->
+  <div id="copySuccess" class="success hidden rounded-lg p-4 mb-4">
+    ✅ Tags copied to clipboard!
+  </div>
+
+</div>
+
+<script>
+  function copyTags(tags) {
+    navigator.clipboard.writeText(tags)
+      .then(() => {
+        const el = document.getElementById('copySuccess');
+        el.classList.remove('hidden');
+        setTimeout(() => el.classList.add('hidden'), 2000);
+      })
+      .catch(() => alert('Copy failed'));
+  }
+</script>
+
+</body>
+</html>

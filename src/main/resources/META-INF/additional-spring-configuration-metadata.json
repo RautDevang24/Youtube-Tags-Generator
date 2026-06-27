@@ -1,0 +1,27 @@
+{"properties": [
+  {
+    "name": "youtube.api.key",
+    "type": "java.lang.String",
+    "description": "A description for 'youtube.api.key'"
+  },
+  {
+    "name": "youtube.api.search.url",
+    "type": "java.lang.String",
+    "description": "A description for 'youtube.api.search.url'"
+  },
+  {
+    "name": "youtube.api.base.url",
+    "type": "java.lang.String",
+    "description": "A description for 'youtube.api.base.url'"
+  },
+  {
+    "name": "youtube.api.max.related.videos",
+    "type": "java.lang.String",
+    "description": "A description for 'youtube.api.max.related.videos'"
+  },
+{
+    "name": "youtube.api.videos.url",
+    "type": "java.lang.String",
+    "description": "A description for 'youtube.api.videos.url'"
+  }
+]}

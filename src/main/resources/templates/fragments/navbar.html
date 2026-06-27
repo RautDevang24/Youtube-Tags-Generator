@@ -1,0 +1,126 @@
+<nav class="sticky top-4 z-50 backdrop-blur-lg bg-white/70 dark:bg-slate-900/70 
+shadow-xl border border-white/20 dark:border-slate-700/50 
+rounded-2xl mx-4 mb-8 transition-all duration-300"
+     th:fragment="navbar"
+     xmlns:th="http://www.thymeleaf.org">
+
+  <div class="container mx-auto px-6">
+    <div class="flex justify-between items-center py-4">
+
+      <!-- 🔷 Logo -->
+      <a href="/"
+         class="text-xl font-extrabold bg-gradient-to-r from-blue-600 to-green-500 
+         bg-clip-text text-transparent hover:scale-105 transition-transform duration-200">
+        🚀 YouTube Tools
+      </a>
+
+      <!-- 🔗 Nav Links -->
+      <div class="flex items-center space-x-3">
+
+        <!-- Home -->
+        <a href="/"
+           class="nav-link"
+           th:classappend="${activePage} == 'home' ? 'nav-active'">
+          <i class="bi bi-stars"></i> SEO Tags
+        </a>
+
+        <!-- Thumbnail -->
+        <a href="/thumbnail"
+           class="nav-link"
+           th:classappend="${activePage} == 'thumbnails' ? 'nav-active'">
+          <i class="bi bi-image"></i> Thumbnails
+        </a>
+
+        <!-- Video -->
+        <a href="/video-details"
+           class="nav-link"
+           th:classappend="${activePage} == 'video' ? 'nav-active'">
+          <i class="bi bi-play-circle"></i> Video Data
+        </a>
+
+        <!-- 🌙 Theme Toggle -->
+        <button id="themeToggle"
+          class="theme-btn">
+          <i id="themeIcon" class="bi bi-sun-fill"></i>
+        </button>
+
+      </div>
+    </div>
+  </div>
+
+<style>
+/* 🔗 Nav Links */
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  color: #475569;
+  transition: all 0.25s ease;
+}
+
+.dark .nav-link {
+  color: #cbd5f5;
+}
+
+.nav-link:hover {
+  background: rgba(37, 99, 235, 0.1);
+  color: #2563eb;
+  transform: translateY(-1px);
+}
+
+/* ✅ Active Link */
+.nav-active {
+  background: linear-gradient(90deg, rgba(37,99,235,0.15), rgba(34,197,94,0.15));
+  color: #2563eb !important;
+  font-weight: 600;
+}
+
+/* 🌙 Theme Button */
+.theme-btn {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #2563eb, #22c55e);
+  color: white;
+  transition: all 0.3s ease;
+}
+
+.theme-btn:hover {
+  transform: rotate(15deg) scale(1.1);
+  box-shadow: 0 8px 20px rgba(37,99,235,0.4);
+}
+</style>
+
+<script>
+const toggleBtn = document.getElementById('themeToggle');
+const icon = document.getElementById('themeIcon');
+
+// Toggle Theme
+toggleBtn.addEventListener('click', () => {
+  const html = document.documentElement;
+
+  if (html.classList.contains('dark')) {
+    html.classList.remove('dark');
+    localStorage.setItem('theme', 'light');
+    icon.className = 'bi bi-sun-fill';
+  } else {
+    html.classList.add('dark');
+    localStorage.setItem('theme', 'dark');
+    icon.className = 'bi bi-moon-fill';
+  }
+});
+
+// Load Theme
+if (localStorage.getItem('theme') === 'dark') {
+  document.documentElement.classList.add('dark');
+  icon.className = 'bi bi-moon-fill';
+}
+</script>
+
+</nav>
