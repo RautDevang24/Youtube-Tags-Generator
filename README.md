@@ -167,7 +167,6 @@ This project is licensed under the MIT License.
 **Devang Sandeep Raut**
 
 * Java & Spring Boot Developer
-* Experience in Job Scheduling (VTOM, Control-M)
 
 ---
 
